@@ -2,12 +2,13 @@
 * What is HitWalker2?
 * Features
   * Walk-through
-  * Screencast
+  * Screen-cast
 * Documentation
   * Installation
     * Vagrant
     * Linux (CentOS)
 * Loading your own data
+  *CCLE Example
 
 
 

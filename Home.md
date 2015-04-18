@@ -5,10 +5,10 @@
   * Screen-cast
 * Documentation
   * Installation
-    * Vagrant
+    * [Vagrant](https://github.com/biodev/HitWalker2/wiki/Vagrant)
     * Linux (CentOS)
 * Loading your own data
-  *CCLE Example
+  * CCLE Example
 
 
 

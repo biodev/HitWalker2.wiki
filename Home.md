@@ -1,11 +1,11 @@
 ## Welcome to the HitWalker2 wiki
 * What is HitWalker2?
 * Features
-  * Walk-through
+  * [Walk-through](/biodev/HitWalker2/wiki/walkthrough)
   * Screen-cast
 * Documentation
   * Installation
-    * [Vagrant](https://github.com/biodev/HitWalker2/wiki/Vagrant)
+    * [Vagrant](/biodev/HitWalker2/wiki/Vagrant)
     * Linux (CentOS)
 * Loading your own data
   * CCLE Example

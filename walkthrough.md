@@ -31,16 +31,19 @@ Clicking *Submit* will bring the user to the visualization panel screen and disp
 ![Panel Screen 1](../blob/master/docs/panel_screen_1.png?raw=true)
 
 ####Anatomy of the panel view
-1. Nodes
-  * There are 3 main types of nodes currently implemented.
-    * Genes--Gene oriented information (Hits, Queries and Overlays)
-    * Samples--Sample oriented information (gender, phenotypes, etc.)
-    * MetaNodes--Represents a collection of genes or samples
 
-1. Legend
-  * The legend describes the nodes and edges
-2. Panel 
-3. Panel Description
+**Legend**
+1. Nodes
+  * Hierarchical collections represented as circles within circles
+  * There are 3 main types of nodes currently implemented.
+    * Genes--Collection of Hits, Queries and Overlays
+    * Samples--Collection of subject/sample attributes such as gender, phenotypes, etc.
+    * MetaNodes--Represents a collection of genes or samples
+      * Not specifically represented in the legend
+2. Edges
+
+3. Panel 
+4. Panel Description
 
 ![Panel Anatomy](../blob/master/docs/panel_screen_1_modified.png?raw=true)
 

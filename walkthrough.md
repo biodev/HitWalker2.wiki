@@ -4,9 +4,13 @@ The first step to using HitWalker2 is to choose a subject, a cell line in this c
 
 ![Starting page 1](../blob/master/docs/starting_page_1.png?raw=true)
 
+####Adjusting parameters
+
 Before carrying out prioritization or querying, it is possible to adjust the query or hit choice criteria or the parameters of the prioritization algorithm by clicking on the *Adjust* button and choosing the category of parameters to adjust.
 
 ![Starting page 2](../blob/master/docs/starting_page_2.png?raw=true)
+
+####Prioritization
 
 After the adjusting any desired parameters, the variants for the **HEPG2_LIVER** cell line can be prioritized relative to the gene targets of the drug assay results.  To do this click the *Prioritize* button.  After 10-30 seconds a table summarizing the prioritization results is displayed as is shown below.  
 
@@ -25,3 +29,21 @@ Several options currently exist to explore the results after the table is peruse
 Clicking *Submit* will bring the user to the visualization panel screen and display the connections between the selected genes.
 
 ![Panel Screen 1](../blob/master/docs/panel_screen_1.png?raw=true)
+
+####Anatomy of the panel view
+1. Nodes
+  * There are 3 main types of nodes currently implemented.
+    * Genes--Gene oriented information (Hits, Queries and Overlays)
+    * Samples--Sample oriented information (gender, phenotypes, etc.)
+    * MetaNodes--Represents a collection of genes or samples
+
+1. Legend
+  * The legend describes the nodes and edges
+2. Panel 
+3. Panel Description
+
+![Panel Anatomy](../blob/master/docs/panel_screen_1_modified.png?raw=true)
+
+####Panel Interaction
+
+Each panel can be interacted with using the mouse.

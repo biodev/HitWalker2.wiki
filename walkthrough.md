@@ -16,7 +16,7 @@ Several options currently exist to explore the results after the table is peruse
 
 1. Download the results table as a CSV which can be imported into Excel.
 
-![Prioritization CSV](../blob/master/docs/prioritization_csv.png?raw=true)
+![Prioritization CSV](../blob/master/docs/prioritzation_csv.png?raw=true)
 
 2. Choose genes which will form the basis of visualization and querying.
 

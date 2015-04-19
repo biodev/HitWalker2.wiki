@@ -8,3 +8,12 @@ Before carrying out prioritization or querying, it is possible to adjust the que
 
 ![Starting page 2](../blob/master/docs/starting_page_2.png?raw=true)
 
+After the adjusting any desired parameters, the variants for the **HEPG2_LIVER** cell line can be prioritized relative to the gene targets of the drug assay results.  To do this click the *Prioritize* button.  After 10-30 seconds a table summarizing the prioritization results is displayed as is shown below.  
+
+![Prioritization page 1](../blob/master/docs/prioritization_screen_1.png?raw=true)
+
+Several options currently exist to explore the results after the table is perused online.
+
+1.  
+
+

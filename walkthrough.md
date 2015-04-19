@@ -35,13 +35,14 @@ Clicking *Submit* will bring the user to the visualization panel screen and disp
 **Legend**
 1. Nodes
   * Hierarchical collections represented as circles within circles
-  * There are 3 main types of nodes currently implemented.
+  * There are 3 main types of nodes currently implemented:
     * Genes--Collection of Hits, Queries and Overlays
-    * Samples--Collection of subject/sample attributes such as gender, phenotypes, etc.
+      * Hits are differentiated by whether they were/weren't seen to be a hit
+    * Samples--Collection of subject/sample attributes such as gender or phenotypes
     * MetaNodes--Represents a collection of genes or samples
       * Not specifically represented in the legend
 2. Edges
-
+  * Indicate the type of relationship(s) between the nodes
 3. Panel 
 4. Panel Description
 

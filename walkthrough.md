@@ -24,4 +24,4 @@ Several options currently exist to explore the results after the table is peruse
 
 Clicking *Submit* will bring the user to the visualization panel screen and display the connections between the selected genes.
 
-
+![Panel Screen 1](../blob/master/docs/panel_screen_1.png?raw=true)

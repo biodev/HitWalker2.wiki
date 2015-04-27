@@ -2,6 +2,10 @@
 
 ####Mac/Linux
 
+#####Default Requirements utilized by the Virtual Machine
+* 4 CPUs
+* 16 GB RAM
+
 1. Install [Vagrant](http://docs.vagrantup.com/v2/installation/index.html)
 
 2. Create a new folder and place at least the following in it:
@@ -14,7 +18,8 @@
 3. Setup Vagrant as follows:
 
 ```
-vagrant up --provision-with basic
+vagrant up --no-provision
+vagrant provision --provision-with basic
 vagrant provision --provision-with neo4j
    
 ``` 

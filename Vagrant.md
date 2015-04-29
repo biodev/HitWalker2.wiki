@@ -1,19 +1,20 @@
 ##Using Vagrant to setup a HitWalker2 virtual machine
 
-####Mac/Linux
-
-#####Default Requirements utilized by the Virtual Machine
+####Default Requirements utilized by the Virtual Machine
 * 4 CPUs
 * 16 GB RAM
 
+####Mac/Linux
+
 1. Install [Vagrant](http://docs.vagrantup.com/v2/installation/index.html)
+  * Additionally may need to install VirtualBox (https://www.virtualbox.org/)
 
 2. Create a new folder and place at least the following in it:
 
   * The HitWalker2 codebase e.g. `git clone https://github.com/biodev/HitWalker2`
   * A Vagranfile `cp HitWalker2/Vagrantfile .`
   * A Neo4j distribution, currently should be 2.1.8 from [here](http://neo4j.com/download/other-releases/)
-  * The base Neo4j database, e.g. for human: TODO
+  * The base Neo4j database, e.g. for human: *TODO*
 
 3. Setup Vagrant as follows:
 
@@ -47,9 +48,25 @@ From the host open up a browser (preferably Firefox) and go to http://{your IP}/
 
 ####Troubleshooting
 
-1. For Macs, if there is a conflicting DHCP error message exists you may need to use: 
+1. For Macs/linux, if there is a conflicting DHCP error message exists you may need to use: 
 
 ```VBoxManage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0```
+
+####Setting up a nginx proxy to allow additional users access to the Vagrant VM
+
+Modify your nginx sites-enabled file to additionally contain something like the following:
+
+```
+ location /HitWalker2 {
+                proxy_pass http://172.28.128.3;
+                proxy_read_timeout 300s;
+        }
+
+ location /static/network {
+           proxy_pass http://172.28.128.3;
+       }
+```
+Note that the IP address in the `proxy_pass` statement should match that shown by your VM.
 
 
 

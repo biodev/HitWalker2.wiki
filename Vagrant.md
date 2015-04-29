@@ -7,7 +7,7 @@
 ####Mac/Linux
 
 1. Install [Vagrant](http://docs.vagrantup.com/v2/installation/index.html)
-  * Additionally may need to install VirtualBox (https://www.virtualbox.org/)
+  * Additionally may need to install [VirtualBox](https://www.virtualbox.org/)
 
 2. Create a new folder and place at least the following in it:
 

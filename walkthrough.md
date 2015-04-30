@@ -95,8 +95,12 @@ Each panel can be interacted with using the mouse and a few main keys.
 
 ![Node Right Click](../blob/master/docs/metanode_right_click.png?raw=true)
 
+![Node Subset](../blob/master/docs/metanode_subset.png?raw=true)
+
 * Node Dragging
   * Nodes can be dragged between panels
     *  This is a shortcut to *Panel Right Click->Add Node*
-![Node Drag 1](../blob/master/docs/node_drag_1.png)
-![Node Drag 2](../blob/master/docs/node_drag_2.png)
+
+![Node Drag 1](../blob/master/docs/node_drag_1.png?raw=true)
+
+![Node Drag 2](../blob/master/docs/node_drag_2.png?raw=true)

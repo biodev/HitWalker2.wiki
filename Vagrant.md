@@ -1,4 +1,4 @@
-##Using Vagrant to setup a HitWalker2 virtual machine
+##Using Vagrant to setup a HitWalker2 instance
 
 ####Default Requirements utilized by the Virtual Machine
 * 4 CPUs
@@ -52,7 +52,7 @@ From the host open up a browser (preferably Firefox) and go to http://{your IP}/
 
 ```VBoxManage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0```
 
-####Setting up a nginx proxy to allow additional users access to the Vagrant VM
+####Setting up a nginx proxy on a host server for a HitWalker2 instance
 
 Modify your nginx sites-enabled file to additionally contain something like the following:
 

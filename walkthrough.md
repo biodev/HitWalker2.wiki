@@ -18,11 +18,11 @@ After the adjusting any desired parameters, the variants for the **HEPG2_LIVER**
 
 Several options currently exist to explore the results after the table is perused online.
 
-1. Download the results table as a CSV which can be imported into Excel.
+* Download the results table as a CSV which can be imported into Excel.
 
 ![Prioritization CSV](../blob/master/docs/prioritzation_csv.png?raw=true)
 
-2. Choose genes which will form the basis of visualization and querying.
+* Choose genes which will form the basis of visualization and querying.
 
 ![Prioritization Genes](../blob/master/docs/prioritzation_gene_choice.png?raw=true)
 

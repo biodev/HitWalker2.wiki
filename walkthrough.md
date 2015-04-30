@@ -39,7 +39,7 @@ Clicking *Submit* will bring the user to the visualization panel screen and disp
     * Genes
       * Collection of Hits, Queries and Overlays
       * Hits are differentiated by whether they were/weren't seen to be a hit
-    * Samples
+    * Subjects
       * Collection of subject/sample attributes such as gender or phenotypes
     * MetaNodes
       * Represents a collection of genes or samples
@@ -98,3 +98,5 @@ Each panel can be interacted with using the mouse and a few main keys.
 * Node Dragging
   * Nodes can be dragged between panels
     *  This is a shortcut to *Panel Right Click->Add Node*
+![Node Drag 1](../blob/master/docs/node_drag_1.png)
+![Node Drag 2](../blob/master/docs/node_drag_2.png)

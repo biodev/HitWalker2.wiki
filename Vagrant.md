@@ -39,6 +39,8 @@ python manage.py syncdb
 ```
 Make sure to add an admin account at this point by following the prompts.
 
+Additionally you may need to start/restart Hitwalker2 using Upstart by `sudo [start|stop|restart] HitWalker2`
+
 To access the Virtual Machine via the web from the host take note of the VM's IP address
 via `ifconfig`.
 

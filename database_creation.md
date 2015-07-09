@@ -1,45 +1,7 @@
 First we retrieve the STRING protein-protein interaction data (CITATION), perform an initial thresholding to only keep the high confidence data and load it into Neo4j. We first need to make sure that the `neo4j-shell` command can reach the appropriate Neo4j database and that the latest version of `hwhelper` is installed.
 
 ``` r
-    library(hwhelper)
-```
-
-    ## Loading required package: Biobase
-    ## Loading required package: BiocGenerics
-    ## Loading required package: parallel
-    ## 
-    ## Attaching package: 'BiocGenerics'
-    ## 
-    ## The following objects are masked from 'package:parallel':
-    ## 
-    ##     clusterApply, clusterApplyLB, clusterCall, clusterEvalQ,
-    ##     clusterExport, clusterMap, parApply, parCapply, parLapply,
-    ##     parLapplyLB, parRapply, parSapply, parSapplyLB
-    ## 
-    ## The following object is masked from 'package:stats':
-    ## 
-    ##     xtabs
-    ## 
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     anyDuplicated, append, as.data.frame, as.vector, cbind,
-    ##     colnames, do.call, duplicated, eval, evalq, Filter, Find, get,
-    ##     intersect, is.unsorted, lapply, Map, mapply, match, mget,
-    ##     order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
-    ##     rbind, Reduce, rep.int, rownames, sapply, setdiff, sort,
-    ##     table, tapply, union, unique, unlist, unsplit
-    ## 
-    ## Welcome to Bioconductor
-    ## 
-    ##     Vignettes contain introductory material; view with
-    ##     'browseVignettes()'. To cite Bioconductor, see
-    ##     'citation("Biobase")', and for packages 'citation("pkgname")'.
-    ## 
-    ## Loading required package: reshape2
-    ## Loading required package: igraph
-    ## Loading required package: rjson
-
-``` r
+    suppressPackageStartupMessages(library(hwhelper))
     library(igraph)
     library(Matrix)
 

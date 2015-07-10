@@ -8,92 +8,18 @@ The first step is to download the necessary files from the [Cancer Cell Line Enc
     CCLE_Expression.Arrays.sif_2012-10-18.txt
     CCLE_Expression.Arrays_2013-03-18.tar.gz
 
-``` r
-library(hwhelper)
-```
-
-    ## Loading required package: Biobase
-    ## Loading required package: BiocGenerics
-    ## Loading required package: parallel
-    ## 
-    ## Attaching package: 'BiocGenerics'
-    ## 
-    ## The following objects are masked from 'package:parallel':
-    ## 
-    ##     clusterApply, clusterApplyLB, clusterCall, clusterEvalQ,
-    ##     clusterExport, clusterMap, parApply, parCapply, parLapply,
-    ##     parLapplyLB, parRapply, parSapply, parSapplyLB
-    ## 
-    ## The following object is masked from 'package:stats':
-    ## 
-    ##     xtabs
-    ## 
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     anyDuplicated, append, as.data.frame, as.vector, cbind,
-    ##     colnames, do.call, duplicated, eval, evalq, Filter, Find, get,
-    ##     intersect, is.unsorted, lapply, Map, mapply, match, mget,
-    ##     order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
-    ##     rbind, Reduce, rep.int, rownames, sapply, setdiff, sort,
-    ##     table, tapply, union, unique, unlist, unsplit
-    ## 
-    ## Welcome to Bioconductor
-    ## 
-    ##     Vignettes contain introductory material; view with
-    ##     'browseVignettes()'. To cite Bioconductor, see
-    ##     'citation("Biobase")', and for packages 'citation("pkgname")'.
-    ## 
-    ## Loading required package: reshape2
-    ## Loading required package: igraph
-    ## 
-    ## Attaching package: 'igraph'
-    ## 
-    ## The following objects are masked from 'package:BiocGenerics':
-    ## 
-    ##     normalize, union
-    ## 
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     decompose, spectrum
-    ## 
-    ## The following object is masked from 'package:base':
-    ## 
-    ##     union
-    ## 
-    ## Loading required package: rjson
-
-``` r
-library(RNeo4j)
-library(hgu133plus2.db)
-```
-
-    ## Loading required package: AnnotationDbi
-    ## Loading required package: stats4
-    ## Loading required package: GenomeInfoDb
-    ## Loading required package: S4Vectors
-    ## 
-    ## Attaching package: 'S4Vectors'
-    ## 
-    ## The following object is masked from 'package:igraph':
-    ## 
-    ##     compare
-    ## 
-    ## Loading required package: IRanges
-    ## 
-    ## Attaching package: 'IRanges'
-    ## 
-    ## The following object is masked from 'package:igraph':
-    ## 
-    ##     simplify
-    ## 
-    ## Loading required package: org.Hs.eg.db
-    ## Loading required package: DBI
-
-Note that the `RNeo4j` package needs to be installed from github, which can be done as follows:
+Note that the `RNeo4j` package needs to be installed from github, this was done automatically for a Vagrant-based HitWalker2 build but can also be done manually using the `devtools` package:
 
 ``` r
 library(devtools)
 install_github("nicolewhite/RNeo4j")
+```
+
+We can then load up the necessary libraries.
+
+``` r
+suppressPackageStartupMessages(library(hwhelper))
+library(RNeo4j)
 ```
 
 ##### Subject Data
@@ -280,7 +206,7 @@ setdiff(sampleNames(drug), cell.annots$CCLE.name)
     ## [5] "GLC82_LUNG"     "M059J"          "RKN_OVARY"      "SF8657"        
     ## [9] "SNUC2B"
 
-The `addSamples` method will deal with the discordant samples by creating sample nodes but not the relationships between them. Which means that:
+The `addSamples` method will deal with the discordant samples by creating sample nodes but not assigning relationships between them and the subjects. Which means that:
 
 ``` r
 addSamples(subj, type="Drug_Assay") <- drug
@@ -336,9 +262,9 @@ ccle.eset <- ExpressionSet(assayData=comb.exprs, annotation=annotation(filt.expr
 save(ccle.eset, file="ccle_eset.RData")
 ```
 
-For expression, *probeset-&gt;gene* mapping info doesn't need to be supplied by an `ExpressionSet` as it can be populated using Bioconductor's annotation mechanism. As this object doesn't have an annotation package specified, we will manually add it.
+For expression, *probeset-&gt;gene* mapping info doesn't need to be supplied by an `ExpressionSet` as it can be populated using Bioconductor's annotation mechanism.
 
-As before we still need to supply the mapping between the CEL file names and the subject names and we will do this base on the SIF file. Instead of supplying `addSamples` an object, we will supply it a `data.frame` with the mapping info as below.
+As before we still need to supply the mapping between the CEL file names and the subject names and we will do this base on the SIF file. Instead of applying `addSamples` an object, we will supply it a `data.frame` with the mapping info as below.
 
 ``` r
 sif.dta$ID <- paste0(sif.dta$ID, ".CEL")
@@ -387,6 +313,30 @@ populate(hw2.conf)
     ## Preprocessing...
     ## Missing CONSTRAINT(s) for: ProbeSet will build them first and continue with loading...
     ## Loading into Neo4j...
+    ## Loading required package: hgu133plus2.db
+    ## Loading required package: AnnotationDbi
+    ## Loading required package: stats4
+    ## Loading required package: GenomeInfoDb
+    ## Loading required package: S4Vectors
+    ## 
+    ## Attaching package: 'S4Vectors'
+    ## 
+    ## The following object is masked from 'package:igraph':
+    ## 
+    ##     compare
+    ## 
+    ## Loading required package: IRanges
+    ## 
+    ## Attaching package: 'IRanges'
+    ## 
+    ## The following object is masked from 'package:igraph':
+    ## 
+    ##     simplify
+    ## 
+    ## Loading required package: org.Hs.eg.db
+    ## Loading required package: DBI
+    ## 
+    ## 
     ## Preprocessing...
     ## Found all necessary CONSTRAINTS, continuing...
     ## Loading into Neo4j...
@@ -408,8 +358,22 @@ populate(hw2.conf)
     ## Loading into Neo4j...
 
 ``` r
-#configure(hw2.conf)
+configure(hw2.conf)
 ```
+
+    ## Creating config files from templates
+    ## Staging config files
+    ## Setting up config files
+    ## Getting labels from DB
+    ## Starting StringID
+    ## Starting EntrezID
+    ## Starting Symbol
+    ## Starting Pathway
+    ## Starting CellLine
+    ## Starting Sample
+    ## Starting ProbeSet
+    ## Starting Drug
+    ## Starting Variation
 
 Finally we provide utilities to gain information on the Neo4j graph structure that was created
 

@@ -8,6 +8,10 @@ The first step is to download the necessary files from the [Cancer Cell Line Enc
     CCLE_Expression.Arrays.sif_2012-10-18.txt
     CCLE_Expression.Arrays_2013-03-18.tar.gz
 
+``` r
+library(hwhelper)
+```
+
     ## Loading required package: Biobase
     ## Loading required package: BiocGenerics
     ## Loading required package: parallel
@@ -57,6 +61,12 @@ The first step is to download the necessary files from the [Cancer Cell Line Enc
     ##     union
     ## 
     ## Loading required package: rjson
+
+``` r
+library(RNeo4j)
+library(hgu133plus2.db)
+```
+
     ## Loading required package: AnnotationDbi
     ## Loading required package: stats4
     ## Loading required package: GenomeInfoDb
@@ -79,7 +89,7 @@ The first step is to download the necessary files from the [Cancer Cell Line Enc
     ## Loading required package: org.Hs.eg.db
     ## Loading required package: DBI
 
-Note that the package needs to be installed from github, which can be done as follows:
+Note that the `RNeo4j` package needs to be installed from github, which can be done as follows:
 
 ``` r
 library(devtools)
@@ -158,7 +168,7 @@ drug.names <- sub("c-", "", unique(drug.dta$Target))
 
 targ.matches <- lapply(drug.names, function(x){
 
-    cypher(graph, "MATCH (gene:EntrezID)-[r:REFFERED_TO]-(symb) WITH gene,symb, r,
+    cypher(graph, "MATCH (gene:EntrezID)-[r:REFERRED_TO]-(symb) WITH gene,symb, r,
                     CASE r.synonyms WHEN null THEN [symb.name] ELSE [symb.name]+r.synonyms END AS gene_syns WHERE ANY(x IN gene_syns WHERE x = {GENE})
                     RETURN gene.name, r.synonyms, symb.name", GENE=x)    
                     
@@ -201,9 +211,7 @@ The missing targets may refer to gene families more than specific genes and that
 print (names(gene.ids[sapply(gene.ids, is.null)]))
 ```
 
-    ##  [1] "HSP90" "IGF1R" "ABL"   "MEK"   "EGFR"  "TOP1"  "GS"    "XIAP" 
-    ##  [9] "MDM2"  "CDK4"  "MET"   "RAF"   "TUBB1" "HDAC"  "RTK"   "ALK"  
-    ## [17] "FGFR"
+    ## [1] "HSP90" "RTK"   "FGFR"
 
 The automatic approach above is not perfect, for example, the *ABL* gene is likely actually mapped to ABL1 (gene 25) as opposed to *MTTP*.
 
@@ -211,7 +219,11 @@ The automatic approach above is not perfect, for example, the *ABL* gene is like
 print (gene.ids[sapply(gene.ids, length) > 1])
 ```
 
-    ## named list()
+    ## $ABL
+    ## [1] "25"   "4547"
+    ## 
+    ## $GS
+    ## [1] "324"  "2752"
 
 ``` r
 gene.ids[["ABL"]] <- "25" 
@@ -361,6 +373,8 @@ hw2.conf <- makeHW2Config(subject=subj, gene.model="entrez",
         data.types=list(seeds="GeneScore", target="Variants"),
         Expression=HW2exprSet(ccle.eset), GeneScore=drug, Variants=maf.obj)
 
+save(hw2.conf, file="ccle_conf.RData")
+
 populate(hw2.conf)
 ```
 
@@ -394,22 +408,8 @@ populate(hw2.conf)
     ## Loading into Neo4j...
 
 ``` r
-configure(hw2.conf)
+#configure(hw2.conf)
 ```
-
-    ## Creating config files from templates
-    ## Staging config files
-    ## Setting up config files
-    ## Getting labels from DB
-    ## Starting StringID
-    ## Starting EntrezID
-    ## Starting Symbol
-    ## Starting Pathway
-    ## Starting CellLine
-    ## Starting Sample
-    ## Starting ProbeSet
-    ## Starting Drug
-    ## Starting Variation
 
 Finally we provide utilities to gain information on the Neo4j graph structure that was created
 
@@ -462,13 +462,13 @@ sessionInfo()
     ##  [1] hgu133plus2.db_3.1.3 org.Hs.eg.db_3.1.2   RSQLite_1.0.0       
     ##  [4] DBI_0.3.1            AnnotationDbi_1.30.1 GenomeInfoDb_1.4.1  
     ##  [7] IRanges_2.2.5        S4Vectors_0.6.1      RNeo4j_1.4.2        
-    ## [10] hwhelper_0.99.09     rjson_0.2.15         igraph_1.0.1        
+    ## [10] hwhelper_0.99.10     rjson_0.2.15         igraph_1.0.1        
     ## [13] reshape2_1.4.1       Biobase_2.28.0       BiocGenerics_0.14.0 
     ## [16] rmarkdown_0.7       
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] Rcpp_0.11.6     knitr_1.10.5    magrittr_1.5    R6_2.0.1       
+    ##  [1] Rcpp_0.11.6     knitr_1.10.5    magrittr_1.5    R6_2.1.0       
     ##  [5] stringr_1.0.0   httr_1.0.0      plyr_1.8.3      tools_3.2.1    
     ##  [9] htmltools_0.2.6 yaml_2.1.13     digest_0.6.8    RJSONIO_1.3-0  
-    ## [13] formatR_1.2     curl_0.9        evaluate_0.7    stringi_0.5-5  
+    ## [13] formatR_1.2     curl_0.9.1      evaluate_0.7    stringi_0.5-5  
     ## [17] jsonlite_0.9.16

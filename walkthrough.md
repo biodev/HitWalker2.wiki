@@ -83,15 +83,16 @@ Each panel can be interacted with using the mouse and a few main keys.
 
 * Node Left + Right Click
   * Brings up a menu of available pre-specified queries.
-    * These queries open a new panel and return a MetaNode with the results.
-  * The *Ungroup* option is used to extract the nodes from a MetaNode.
+    * Clicking on a datatype brings up a menu of the most frequent results
+      * Clicking on the counts themselves returns a MetaNode with the results.
   * The *Pathway Context* option is a shortcut to *Panel Right Click->Pathway Context*
 
 ![Panel Left and Right Click](images/node_left_and_right_click.png?raw=true)
 
 * Node Right Click
-  * (A) Brings up a summary of a node/MetaNode
-  * (B) MetaNode summaries can be used to subset a MetaNode or produce a CSV file with the summary data.
+  * Brings up a summary of a node/MetaNode
+    * (A) Each count can be clicked on to produce a MetaNode containing the specified subset
+    * (B) The MetaNodes can be searched to determine which subject/genes are contained within.
 
 ![Node Right Click](images/metanode_right_click.png?raw=true)
 

@@ -8,27 +8,27 @@ The first step to using HitWalker2 is to choose a subject, a cell line in this c
 
 Before carrying out prioritization or querying, it is possible to adjust the query or hit choice criteria or the parameters of the prioritization algorithm by clicking on the *Adjust* button and choosing the category of parameters to adjust.
 
-![Starting page 2](../blob/master/docs/starting_page_2.png?raw=true)
+![Starting page 2](images/starting_page_2.png?raw=true)
 
 ####Prioritization
 
 After the adjusting any desired parameters, the variants for the **HEPG2_LIVER** cell line can be prioritized relative to the gene targets of the drug assay results.  To do this click the *Prioritize* button.  After 10-30 seconds a table summarizing the prioritization results is displayed as is shown below.  
 
-![Prioritization page 1](../blob/master/docs/prioritization_screen_1.png?raw=true)
+![Prioritization page 1](images/prioritization_screen_1.png?raw=true)
 
 Several options currently exist to explore the results after the table is perused online.
 
 * Download the results table as a CSV which can be imported into Excel.
 
-![Prioritization CSV](../blob/master/docs/prioritzation_csv.png?raw=true)
+![Prioritization CSV](images/prioritzation_csv.png?raw=true)
 
 * Choose genes which will form the basis of visualization and querying.
 
-![Prioritization Genes](../blob/master/docs/prioritzation_gene_choice.png?raw=true)
+![Prioritization Genes](images/prioritzation_gene_choice.png?raw=true)
 
 Clicking *Submit* will bring the user to the visualization panel screen and display the connections between the selected genes.
 
-![Panel Screen 1](../blob/master/docs/panel_screen_1.png?raw=true)
+![Panel Screen 1](images/panel_screen_1.png?raw=true)
 
 ####Anatomy of the panel view
 
@@ -53,7 +53,7 @@ Clicking *Submit* will bring the user to the visualization panel screen and disp
 * (D) Panel Description
   * Title of a given panel, indicates the panel history.
 
-![Panel Anatomy](../blob/master/docs/panel_screen_1_modified.png?raw=true)
+![Panel Anatomy](images/panel_screen_1_modified.png?raw=true)
 
 ####Panel Interaction
 
@@ -73,13 +73,13 @@ Each panel can be interacted with using the mouse and a few main keys.
     * Export
       * Allows the export of a panel a PDF or CSV file.
 
-![Panel Right Click](../blob/master/docs/panel_right_click.png?raw=true)
+![Panel Right Click](images/panel_right_click.png?raw=true)
 
 * Node Left Click
   * Allows selection of one or more nodes.
   * Selected nodes can be dragged within a panel or dragged between panels
 
-![Panel Left Click](../blob/master/docs/node_left_click.png?raw=true)
+![Panel Left Click](images/node_left_click.png?raw=true)
 
 * Node Left + Right Click
   * Brings up a menu of available pre-specified queries.
@@ -87,20 +87,20 @@ Each panel can be interacted with using the mouse and a few main keys.
   * The *Ungroup* option is used to extract the nodes from a MetaNode.
   * The *Pathway Context* option is a shortcut to *Panel Right Click->Pathway Context*
 
-![Panel Left and Right Click](../blob/master/docs/node_left_and_right_click.png?raw=true)
+![Panel Left and Right Click](images/node_left_and_right_click.png?raw=true)
 
 * Node Right Click
   * (A) Brings up a summary of a node/MetaNode
   * (B) MetaNode summaries can be used to subset a MetaNode or produce a CSV file with the summary data.
 
-![Node Right Click](../blob/master/docs/metanode_right_click.png?raw=true)
+![Node Right Click](images/metanode_right_click.png?raw=true)
 
-![Node Subset](../blob/master/docs/metanode_subset.png?raw=true)
+![Node Subset](images/metanode_subset.png?raw=true)
 
 * Node Dragging
   * Nodes can be dragged between panels
     *  This is a shortcut to *Panel Right Click->Add Node*
 
-![Node Drag 1](../blob/master/docs/node_drag_1.png?raw=true)
+![Node Drag 1](images/node_drag_1.png?raw=true)
 
-![Node Drag 2](../blob/master/docs/node_drag_2.png?raw=true)
+![Node Drag 2](images/node_drag_2.png?raw=true)

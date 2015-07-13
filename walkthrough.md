@@ -71,7 +71,7 @@ Each panel can be interacted with using the mouse and a few main keys.
         pathway is used to choose a set of genes to be displayed with the STRING interactions
         in a network context in a new window.
     * Export
-      * Allows the export of a panel a PDF or CSV file.
+      * Allows the export of a panel to a PDF or CSV file.
 
 ![Panel Right Click](images/panel_right_click.png?raw=true)
 

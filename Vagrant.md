@@ -52,9 +52,20 @@ Restarting e.g. `vagrant reload` is recommended after loading your own data.
 
 ####Troubleshooting
 
-1. For Macs/linux, if there is a conflicting DHCP error message exists you may need to use: 
+* For Macs/linux, if there is a conflicting DHCP error message exists you may need to use: 
 
 ```VBoxManage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0```
+
+* To add a new user from `~/HitWalker2` run `python manage.py shell`:
+
+```
+from django.contrib.auth.models import User
+
+user = User.objects.create_user('user', 'email@somewhere.com', 'password')
+user.save()
+cntrl-d
+	
+```
 
 ####Setting up a nginx proxy on a host server for a HitWalker2 instance
 

@@ -9,19 +9,20 @@
 1. Install [Vagrant](http://docs.vagrantup.com/v2/installation/index.html)
   * Additionally may need to install [VirtualBox](https://www.virtualbox.org/)
 
+2. The HitWalker2 base vagrant [box]() **TODO**
+
 2. Create a new folder and place at least the following in it:
 
   * The HitWalker2 codebase e.g. `git clone https://github.com/biodev/HitWalker2`
   * A Vagranfile `cp HitWalker2/Vagrantfile .`
   * A Neo4j distribution, currently should be 2.1.8 from [here](http://neo4j.com/download/other-releases/)
-  * The base Neo4j database, e.g. for human: **TODO**
+  * The base Neo4j database, [human](): **TODO**
 
 3. Setup Vagrant as follows:
 
 ```
 vagrant up --no-provision
-vagrant provision --provision-with basic
-vagrant provision --provision-with neo4j
+vagrant provision --provision-with HitWalker2
    
 ``` 
 Optionally, if you wish to build PDF vignettes such as the CCLE md or PDF document you can use the additional provisioner:

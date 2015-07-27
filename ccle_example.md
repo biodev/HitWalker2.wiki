@@ -8,7 +8,7 @@ The first step is to download the necessary files from the [Cancer Cell Line Enc
     CCLE_Expression.Arrays.sif_2012-10-18.txt
     CCLE_Expression.Arrays_2013-03-18.tar.gz
 
-Note that the `RNeo4j` package needs to be installed from github, this was done automatically for a Vagrant-based HitWalker2 build but can also be done manually using the `devtools` package:
+Note that the `RNeo4j` package needs to be installed from github, this is done automatically for a Vagrant-based HitWalker2 build but can also be done manually using the `devtools` package:
 
 ``` r
 library(devtools)
@@ -59,8 +59,6 @@ subj <- Subject(subject.info=subject.dta, type="primary_site")
 
 Variant data can come in several forms. For cancer next generation DNA sequencing experiments such as this one, the mutation annotation format (MAF) is a common way to summarize the variant data. Currently we provide parsing support for this CCLE MAF file though as MAF files are roughly standardized, this should be applicable to other variants as well.
 
-Note the use of the `addSamples` method which is used to automatically add *Subject -&gt; Sample* mapping for this object.
-
 ``` r
 maf.file <- "CCLE_hybrid_capture1650_hg19_NoCommonSNPs_NoNeutralVariants_CDS_2012.05.07.maf.gz"
 
@@ -68,13 +66,21 @@ maf.obj <- readMAF.ccle(maf.file)
 
 #add in these sample annotations to the Subject object
 
-all(sampleNames(maf.obj) %in% cell.annots$CCLE.name)#TRUE
+all(sampleNames(maf.obj) %in% cell.annots$CCLE.name)
 ```
 
     ## [1] TRUE
 
+If we wish to be able to directly subset cell lines based on variants/drug sensitivities of interest we can add them to the subject information `data.frame` and (re)create the `Subject` object. The `findHits` method for this object finds those samples with variants.
+
+Note the use of the `addSamples` method which is used to automatically add *Subject -&gt; Sample* mapping for the MAF object.
+
 ``` r
-#ok, so add them in directly as the cellLine name
+nras.var <- findHits(maf.obj, samples=sampleNames(maf.obj), genes="4893")
+
+subject.dta$NRAS_mutant <- ifelse(subject.dta$cellLine %in% nras.var$Sample, "NRAS_pos", "NRAS_neg")
+
+subj <- Subject(subject.info=subject.dta, type="primary_site")
 
 addSamples(subj, type="DNASeq") <- maf.obj
 ```
@@ -188,7 +194,7 @@ drug.mat <- acast(formula=Compound~CCLE.Cell.Line.Name,data=drug.dta, value.var=
 drug <- DrugMatrix(mat=drug.mat, mapping=drug.genes.merge)
 ```
 
-Note the use of the 'weight' column to represent ambiguity in the 'drug' -&gt; 'gene' assignments. The 'GeneScore' algorithm used internally by HitWalker2 is based off of the algorithm of (CITATION) and these weights are used internally as part of the summations.
+Note the use of the 'weight' column to represent ambiguity in the 'drug' -&gt; 'gene' assignments. The 'GeneScore' algorithm used internally by HitWalker2 is based off of the algorithm of Tyner et al. (Jeffrey and Wayne 2013) and these weights are used internally as part of the summations.
 
 We can also check the implicit *subject -&gt; drug* sample mapping
 
@@ -299,7 +305,7 @@ hw2.conf <- makeHW2Config(subject=subj, gene.model="entrez",
         data.types=list(seeds="GeneScore", target="Variants"),
         Expression=HW2exprSet(ccle.eset), GeneScore=drug, Variants=maf.obj)
 
-save(hw2.conf, file="ccle_conf.RData")
+save(hw2.conf, file="hw2_config.RData")
 
 populate(hw2.conf)
 ```
@@ -318,6 +324,7 @@ populate(hw2.conf)
     ## Loading required package: stats4
     ## Loading required package: GenomeInfoDb
     ## Loading required package: S4Vectors
+    ## Creating a generic function for 'nchar' from package 'base' in package 'S4Vectors'
     ## 
     ## Attaching package: 'S4Vectors'
     ## 
@@ -396,11 +403,7 @@ ccle.graph <- compute.graph.structure()
 plot(ccle.graph)
 ```
 
-![](ccle_example_files/figure-markdown_github/unnamed-chunk-19-1.png)
-
-##### Additional Customization
-
-TODO
+![](ccle_example_files/figure-markdown_github/unnamed-chunk-20-1.png)
 
 ``` r
 sessionInfo()
@@ -425,8 +428,8 @@ sessionInfo()
     ## other attached packages:
     ##  [1] hgu133plus2.db_3.1.3 org.Hs.eg.db_3.1.2   RSQLite_1.0.0       
     ##  [4] DBI_0.3.1            AnnotationDbi_1.30.1 GenomeInfoDb_1.4.1  
-    ##  [7] IRanges_2.2.5        S4Vectors_0.6.1      RNeo4j_1.4.2        
-    ## [10] hwhelper_0.99.10     rjson_0.2.15         igraph_1.0.1        
+    ##  [7] IRanges_2.2.5        S4Vectors_0.6.2      RNeo4j_1.4.2        
+    ## [10] hwhelper_0.99.14     rjson_0.2.15         igraph_1.0.1        
     ## [13] reshape2_1.4.1       Biobase_2.28.0       BiocGenerics_0.14.0 
     ## [16] rmarkdown_0.7       
     ## 
@@ -436,3 +439,8 @@ sessionInfo()
     ##  [9] htmltools_0.2.6 yaml_2.1.13     digest_0.6.8    RJSONIO_1.3-0  
     ## [13] formatR_1.2     curl_0.9.1      evaluate_0.7    stringi_0.5-5  
     ## [17] jsonlite_0.9.16
+
+References
+==========
+
+Jeffrey, Tyner, and Yang Wayne. 2013. “Kinase Pathway Dependence in Primary Human Leukemias Determined by Rapid Inhibitor Screening.” *Cancer Research* 73. AACR: 285–96.

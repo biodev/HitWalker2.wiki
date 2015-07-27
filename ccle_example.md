@@ -194,7 +194,7 @@ drug.mat <- acast(formula=Compound~CCLE.Cell.Line.Name,data=drug.dta, value.var=
 drug <- DrugMatrix(mat=drug.mat, mapping=drug.genes.merge)
 ```
 
-Note the use of the 'weight' column to represent ambiguity in the 'drug' -&gt; 'gene' assignments. The 'GeneScore' algorithm used internally by HitWalker2 is based off of the algorithm of Tyner et al. (Jeffrey and Wayne 2013) and these weights are used internally as part of the summations.
+Note the use of the 'weight' column to represent ambiguity in the 'drug' -&gt; 'gene' assignments. The 'GeneScore' algorithm used internally by HitWalker2 is based off of the algorithm of Tyner et al. (Tyner et al. 2013) and these weights are used internally as part of the summations.
 
 We can also check the implicit *subject -&gt; drug* sample mapping
 
@@ -422,8 +422,8 @@ sessionInfo()
     ## [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
     ## 
     ## attached base packages:
-    ## [1] stats4    parallel  stats     graphics  grDevices utils     datasets 
-    ## [8] methods   base     
+    ## [1] stats4    parallel  methods   stats     graphics  grDevices utils    
+    ## [8] datasets  base     
     ## 
     ## other attached packages:
     ##  [1] hgu133plus2.db_3.1.3 org.Hs.eg.db_3.1.2   RSQLite_1.0.0       
@@ -443,4 +443,4 @@ sessionInfo()
 References
 ==========
 
-Jeffrey, Tyner, and Yang Wayne. 2013. “Kinase Pathway Dependence in Primary Human Leukemias Determined by Rapid Inhibitor Screening.” *Cancer Research* 73. AACR: 285–96.
+Tyner, Jeffrey, Wayne Yang, Armand Bankhead, Guang Fan, Luke Fletcher, Jade Bryant, Jason Glover, et al. 2013. “Kinase Pathway Dependence in Primary Human Leukemias Determined by Rapid Inhibitor Screening.” *Cancer Research* 73. AACR: 285–96.

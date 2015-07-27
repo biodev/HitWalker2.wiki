@@ -9,19 +9,20 @@
 1. Install [Vagrant](http://docs.vagrantup.com/v2/installation/index.html)
   * Additionally may need to install [VirtualBox](https://www.virtualbox.org/)
 
+2. The HitWalker2 base vagrant [box]() **TODO**
+
 2. Create a new folder and place at least the following in it:
 
   * The HitWalker2 codebase e.g. `git clone https://github.com/biodev/HitWalker2`
   * A Vagranfile `cp HitWalker2/Vagrantfile .`
   * A Neo4j distribution, currently should be 2.1.8 from [here](http://neo4j.com/download/other-releases/)
-  * The base Neo4j database, e.g. for human: **TODO**
+  * The base Neo4j database, [human](): **TODO**
 
 3. Setup Vagrant as follows:
 
 ```
 vagrant up --no-provision
-vagrant provision --provision-with basic
-vagrant provision --provision-with neo4j
+vagrant provision --provision-with HitWalker2
    
 ``` 
 Optionally, if you wish to build PDF vignettes such as the CCLE md or PDF document you can use the additional provisioner:
@@ -52,9 +53,20 @@ Restarting e.g. `vagrant reload` is recommended after loading your own data.
 
 ####Troubleshooting
 
-1. For Macs/linux, if there is a conflicting DHCP error message exists you may need to use: 
+* For Macs/linux, if there is a conflicting DHCP error message exists you may need to use: 
 
 ```VBoxManage dhcpserver remove --netname HostInterfaceNetworking-vboxnet0```
+
+* To add a new user from `~/HitWalker2` run `python manage.py shell`:
+
+```
+from django.contrib.auth.models import User
+
+user = User.objects.create_user('user', 'email@somewhere.com', 'password')
+user.save()
+cntrl-d
+	
+```
 
 ####Setting up a nginx proxy on a host server for a HitWalker2 instance
 

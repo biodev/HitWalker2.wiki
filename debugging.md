@@ -12,5 +12,5 @@ Output from from Python will be displayed on the console and you can interact wi
 
 #### Updating
 - HitWalker2 can be updated by first getting the most up-to-date files from github and placing them in the Vagrant file directory.
-  - Assuming `HitWalker2` contains a cloned directory from github you can use `git pull` to update it.
+  - Assuming `HitWalker2` is a cloned directory from github you can use `git pull` to update it.
 - Type `vagrant provision --provision-with=patch` to apply the new codebase to the Vagrant VM.

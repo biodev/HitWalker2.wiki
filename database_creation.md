@@ -1,4 +1,4 @@
-First we retrieve the STRING protein-protein interaction data (CITATION), perform an initial thresholding to only keep the high confidence data and load it into Neo4j. We first need to make sure that the `neo4j-shell` command can reach the appropriate Neo4j database and that the latest version of `hwhelper` is installed.
+First we retrieve the STRING protein-protein interaction data (<http://string-db.org/>), perform an initial thresholding to only keep the high confidence data and load it into Neo4j. We first need to make sure that the `neo4j-shell` command can reach the appropriate Neo4j database and that the latest version of `hwhelper` is installed.
 
 ``` r
     suppressPackageStartupMessages(library(hwhelper))
@@ -89,7 +89,7 @@ Also load in gene symbol data for the entrez IDs. This will create a EntrezID -&
     ## Missing CONSTRAINT(s) for: Symbol will build them first and continue with loading...
     ## Loading into Neo4j...
 
-    As it is also desired to relate pathway information to our base set of Entrez IDs we can then add in Pathway Commons (CITATION) pathway information, converted to Entrez IDs.  Here we will keep *database* as a property of the Pathway node and will only keep non-NA relationships with entrez IDs
+As it is also desired to relate pathway information to our base set of Entrez IDs we can then add in [Pathway Commons](http://www.pathwaycommons.org) pathway information, converted to Entrez IDs. Here we will keep *database* as a property of the Pathway node and will only keep non-NA relationships with entrez IDs
 
 ``` r
     path.dta <- hwhelper:::read.pc.gmt(filename="Pathway Commons.4.All.GSEA.gmt", organism.code="9606")
@@ -147,3 +147,29 @@ Also load in gene symbol data for the entrez IDs. This will create a EntrezID -&
     ## Preprocessing...
     ## Missing CONSTRAINT(s) for: Pathway will build them first and continue with loading...
     ## Loading into Neo4j...
+
+``` r
+    sessionInfo()
+```
+
+    ## R version 3.1.2 (2014-10-31)
+    ## Platform: x86_64-apple-darwin10.8.0 (64-bit)
+    ## 
+    ## locale:
+    ## [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+    ## 
+    ## attached base packages:
+    ## [1] stats4    parallel  methods   stats     graphics  grDevices utils    
+    ## [8] datasets  base     
+    ## 
+    ## other attached packages:
+    ##  [1] org.Hs.eg.db_3.0.0   RSQLite_1.0.0        DBI_0.3.1           
+    ##  [4] AnnotationDbi_1.28.1 GenomeInfoDb_1.2.4   IRanges_2.0.1       
+    ##  [7] S4Vectors_0.4.0      Matrix_1.1-5         hwhelper_0.99.12    
+    ## [10] rjson_0.2.15         igraph_0.7.1         reshape2_1.4.1      
+    ## [13] Biobase_2.26.0       BiocGenerics_0.12.1  rmarkdown_0.7       
+    ## 
+    ## loaded via a namespace (and not attached):
+    ##  [1] digest_0.6.8    evaluate_0.5.5  formatR_1.0     grid_3.1.2     
+    ##  [5] htmltools_0.2.6 knitr_1.9       lattice_0.20-29 plyr_1.8.1     
+    ##  [9] Rcpp_0.11.4     stringr_0.6.2   tools_3.1.2     yaml_2.1.13

@@ -7,7 +7,7 @@
   * Creation of base [database](/biodev/HitWalker2/wiki/database_creation)
   * Installation
     * [Vagrant](/biodev/HitWalker2/wiki/Vagrant)
-  * [Debugging/Testing](/biodev/HitWalker2/wiki/debugging)
+  * [Debugging/updating](/biodev/HitWalker2/wiki/debugging)
 * Loading your own data
   * [CCLE Example](/biodev/HitWalker2/wiki/ccle_example)
 

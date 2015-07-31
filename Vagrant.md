@@ -9,8 +9,6 @@
 1. Install [Vagrant](http://docs.vagrantup.com/v2/installation/index.html)
   * Additionally may need to install [VirtualBox](https://www.virtualbox.org/)
 
-2. The HitWalker2 base vagrant [box]() **TODO**
-
 2. Create a new folder and place at least the following in it:
 
   * The HitWalker2 codebase e.g. `git clone https://github.com/biodev/HitWalker2`

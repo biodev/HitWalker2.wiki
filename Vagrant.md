@@ -1,8 +1,8 @@
 ##Using Vagrant to setup a HitWalker2 instance
 
 ####Default Requirements utilized by the Virtual Machine
-* 4 CPUs
-* 16 GB RAM
+* 2 CPUs
+* 10 GB RAM
 
 ####Mac/Linux
 
@@ -27,6 +27,7 @@ Optionally, if you wish to build PDF vignettes such as the CCLE md or PDF docume
 
 ```
 vagrant provision --provision-with markdown
+vagrant provision --provision-with pdf
 ```
 
 Next SSH into the virtual machine and complete the setup:

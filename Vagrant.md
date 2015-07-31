@@ -14,7 +14,7 @@
   * The HitWalker2 codebase e.g. `git clone https://github.com/biodev/HitWalker2`
   * A Vagranfile `cp HitWalker2/Vagrantfile .`
   * A Neo4j distribution, currently should be 2.1.8 from [here](http://neo4j.com/download/other-releases/)
-  * The base Neo4j database, [human](): **TODO**
+  * The base Neo4j database, [human](https://www.dropbox.com/s/k5rdgng56zepyxw/hitwalker2_base_data.0.0.1.tar.gz?dl=0)
 
 3. Setup Vagrant as follows:
 

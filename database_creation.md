@@ -52,9 +52,6 @@ We can then load the STRING ID to Entrez ID mapping file into Neo4j.
     ppi.map <- read.delim("entrez_gene_id.vs.string.v9.05.28122012.txt", sep="\t", header=TRUE, stringsAsFactors=FALSE)
     names(ppi.map) <- c("entrezID", "stringID")
     
-    #need to limit inclusion to only those entrezIDs that can be mapped back to Ensembl genes..
-    #ppi.map <- ppi.map[ppi.map$entrezID %in% gene.ent$entrezID,]
-    
     load.neo4j(.data=ppi.map, edge.name="MAPPED_TO", commit.size=10000L)
 ```
 
@@ -62,7 +59,7 @@ We can then load the STRING ID to Entrez ID mapping file into Neo4j.
     ## Missing CONSTRAINT(s) for: EntrezID will build them first and continue with loading...
     ## Loading into Neo4j...
 
-Also load in gene symbol data for the entrez IDs. This will create a EntrezID -&gt; Symbol mapping with a relationship called REFFERED\_TO. This relationship will have a property called *synonyms* containing a list of all the synonyms for the given Entrez IDs.
+Also load in gene symbol data for the entrez IDs. This will create a EntrezID -&gt; Symbol mapping with a relationship called REFERRED\_TO. This relationship will have a property called *synonyms* containing a list of all the synonyms for the given Entrez IDs.
 
 ``` r
     if(file.exists("Homo_sapiens.gene_info.gz")==F){

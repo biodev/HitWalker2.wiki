@@ -6,7 +6,7 @@ The first step to using HitWalker2 is to choose a subject, a cell line in this c
 
 ####Adjusting parameters
 
-Before carrying out prioritization or querying, it is possible to adjust the query or hit choice criteria or the parameters of the prioritization algorithm by clicking on the *Adjust* button and choosing the category of parameters to adjust.
+Before carrying out prioritization or querying, it is possible to adjust the hit choice criteria or the parameters of the prioritization algorithm by clicking on the *Adjust* button and choosing the category of parameters to adjust.
 
 ![Starting page 2](images/starting_page_2.png?raw=true)
 
@@ -62,14 +62,15 @@ Each panel can be interacted with using the mouse and a few main keys.
 * Panel Right Click
   * Brings up a 'Context Menu' with the following options:
     * Delete
-      * Deletes a given panel, note the first panel cannot be deleted.
+      * Deletes a given panel, note the first panel cannot be deleted if it is the only panel.
     * Add Node
-      * Creates a new panel and adds one or more nodes to the existing set of nodes
-        grouping the nodes into MetaNode sets with unique types of relationships.
+      * Creates a new panel and adds one or more nodes to the existing set of nodes.
+        This procedure automatically groups the nodes into MetaNode sets with unique types of relationships.
     * Pathway Context
       * Allows the selection of a pathway by first entering in genes of interest.  This
         pathway is used to choose a set of genes to be displayed with the STRING interactions
-        in a network context in a new window.
+        in a network context.  The resulting image is opened up in a new tab/window and does not
+	contain the same features as the regular panel system.
     * Export
       * Allows the export of a panel to a PDF or CSV file.
 
@@ -77,20 +78,20 @@ Each panel can be interacted with using the mouse and a few main keys.
 
 * Node Left Click
   * Allows selection of one or more nodes.
-  * Selected nodes can be dragged within a panel or dragged between panels
+  * Selected nodes can be moved within a panel or between panels
 
 ![Panel Left Click](images/node_left_click.png?raw=true)
 
 * Node Left + Right Click
   * Brings up a menu of available pre-specified queries.
-    * Clicking on a datatype brings up a menu of the most frequent results
-      * Clicking on the counts themselves returns a MetaNode with the results.
+    * Clicking on a datatype brings up a table of the most frequent results
+      * Clicking on a *View* button returns a MetaNode with the results.
   * The *Pathway Context* option is a shortcut to *Panel Right Click->Pathway Context*
 
 ![Panel Left and Right Click](images/node_left_and_right_click.png?raw=true)
 
 * Node Right Click
-  * Brings up a summary of a node/MetaNode
+  * Brings up a summary of a Node/MetaNode
     * (A) Each count can be clicked on to produce a MetaNode containing the specified subset
     * (B) The MetaNodes can be searched to determine which subject/genes are contained within.
 

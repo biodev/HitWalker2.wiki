@@ -106,8 +106,6 @@ Each panel can be interacted with using the mouse and a few main keys.
 
 ![Node Drag 2](images/node_drag_2.png?raw=true)
 
-![Starting page 1](images/starting_page_1.png?raw=true)
-
 ####Querying based on one or more subjects
 
 Even if prioritization is not available or not desired for your subject(s)/dataset you can still take advantage of HitWalker2's graph-based querying functionality.  In the simplest case you can select a single subject as above and click the *Query* button.

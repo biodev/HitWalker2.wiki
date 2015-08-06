@@ -1,5 +1,4 @@
 ## Welcome to the HitWalker2 wiki
-* Introduction
 * Features
   * [Walk-through](/biodev/HitWalker2/wiki/walkthrough)
   * [Screen-cast](https://www.dropbox.com/s/0b4ykxwnrwtr5wg/HitWalker2.mp4?dl=0)

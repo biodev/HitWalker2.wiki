@@ -2,7 +2,7 @@
 * Introduction
 * Features
   * [Walk-through](/biodev/HitWalker2/wiki/walkthrough)
-  * Screen-cast
+  * [Screen-cast](https://www.dropbox.com/s/0b4ykxwnrwtr5wg/HitWalker2.mp4?dl=0)
 * Documentation
   * Creation of base [database](/biodev/HitWalker2/wiki/database_creation)
   * Installation

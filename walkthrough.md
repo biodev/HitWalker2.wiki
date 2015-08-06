@@ -105,3 +105,19 @@ Each panel can be interacted with using the mouse and a few main keys.
 ![Node Drag 1](images/node_drag_1.png?raw=true)
 
 ![Node Drag 2](images/node_drag_2.png?raw=true)
+
+![Starting page 1](images/starting_page_1.png?raw=true)
+
+####Querying based on one or more subjects
+
+Even if prioritization is not available or not desired for your subject(s)/dataset you can still take advantage of HitWalker2's graph-based querying functionality.  In the simplest case you can select a single subject as above and click the *Query* button.
+
+![single sample query](images/single_sample_query1.png?raw=true)
+
+This enters you into the panel view with a single node for your selected subject.
+
+![single sample query result](images/single_sample_query_res.png?raw=true)
+
+Groups of subjects can be retrieved in this manner by typing '@' followed by the name of a desired attribute such as **@case**, **@control** or even **@male**.  Additional attributes can be added when data is loaded.  The result of these queries is a MetaNode which contains subjects with the desired attributes.
+
+  

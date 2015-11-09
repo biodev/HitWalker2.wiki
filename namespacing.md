@@ -1,7 +1,7 @@
 Namespacing **will** be supported (v1.1) to allow multiple instances in seperate VMs to be deployed on a single server.
 
 For instance to create a CCLE instance e.g. http://server.name/HitWalker2/ccle do the following in your
-Vagrant directory:
+Vagrant directory after cloning the *devel* branch:
 
 ```
 vagrant up
